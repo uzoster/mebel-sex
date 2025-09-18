@@ -1,0 +1,49 @@
+<% layout('layouts/main') %>
+<h2>Products</h2>
+<form method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="grid-3">
+    <input name="title_uz" placeholder="Title UZ" required>
+    <input name="title_ru" placeholder="Title RU" required>
+    <input name="title_en" placeholder="Title EN" required>
+  </div>
+  <div class="grid-3">
+    <input name="desc_uz" placeholder="Desc UZ">
+    <input name="desc_ru" placeholder="Desc RU">
+    <input name="desc_en" placeholder="Desc EN">
+  </div>
+  <div class="grid-3">
+    <select name="category" required>
+      <% categories.forEach(c=>{ %>
+        <option value="<%= c.id %>"><%= c.name?.[lang] || ('#'+c.id) %></option>
+      <% }) %>
+    </select>
+    <input name="price" placeholder="Price">
+    <input name="material" placeholder="Material">
+  </div>
+
+  <label>Rasmlar (fayl, bir nechta):</label>
+  <input type="file" name="imagesFiles" accept="image/*" multiple>
+
+  <input name="images" placeholder="Image URLs (comma separated)">
+
+  <button class="btn">Add</button>
+</form>
+<hr>
+<table class="table">
+  <tr><th>Title</th><th>Category</th><th>Price</th><th>Images</th><th></th></tr>
+  <% products.forEach(p=>{ %>
+    <tr>
+      <td><%= p.title?.[lang] %></td>
+      <td><%= p.category?.name?.[lang] %></td>
+      <td><%= p.price || '' %></td>
+      <td><%= (p.images||[]).length %></td>
+      <td>
+        <form method="POST" action="/<%= lang %>/admin/products/<%= p.id %>/delete">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

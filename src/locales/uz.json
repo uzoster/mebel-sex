@@ -1,0 +1,6 @@
+{
+  "nav": { "catalog": "Katalog", "blog": "Blog", "about": "Biz haqimizda" },
+  "cta": { "order": "Buyurtma berish", "contact": "Biz bilan bog‘laning" },
+  "home": { "headline": "Professional mebel sexi", "sub": "Sifat, tezkor yetkazib berish va individual buyurtma" },
+  "form": { "name": "Ism", "phone": "Telefon", "address": "Manzil", "product": "Mahsulot" }
+}

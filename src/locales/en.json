@@ -1,0 +1,6 @@
+{
+  "nav": { "catalog": "Catalog", "blog": "Blog", "about": "About" },
+  "cta": { "order": "Place Order", "contact": "Contact us" },
+  "home": { "headline": "Professional furniture workshop", "sub": "Quality, fast delivery & custom orders" },
+  "form": { "name": "Name", "phone": "Phone", "address": "Address", "product": "Product" }
+}

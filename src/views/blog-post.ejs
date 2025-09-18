@@ -1,0 +1,6 @@
+<% layout('layouts/main') %>
+<article class="post">
+  <img class="cover" src="<%= post.cover || 'https://picsum.photos/seed/post'+post.slug+'/1200/500' %>" alt="">
+  <h1><%= post.title[lang] %></h1>
+  <div class="content"><%- (post.bodyMd?.[lang]||'').replace(/\\n/g,'<br>') %></div>
+</article>

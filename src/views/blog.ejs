@@ -1,0 +1,11 @@
+<% layout('layouts/main') %>
+<h1><%= t('nav.blog') %></h1>
+<div class="grid">
+  <% posts.forEach(p => { %>
+    <a class="card" href="/<%= lang %>/blog/<%= p.slug %>">
+      <img src="<%= p.cover || 'https://picsum.photos/seed/blog'+p.slug+'/600/400' %>" alt="">
+      <h3><%= p.title[lang] %></h3>
+      <p><%= (p.bodyMd?.[lang]||'').replace(/[#_*`>]/g,'').slice(0,120) %>...</p>
+    </a>
+  <% }) %>
+</div>

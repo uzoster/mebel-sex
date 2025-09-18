@@ -1,0 +1,14 @@
+<nav class="nav">
+  <a class="logo" href="/<%= lang %>/"><span>Mebel</span>Sexi</a>
+  <ul class="menu">
+    <li><a href="/<%= lang %>/catalog"><%= t('nav.catalog') %></a></li>
+    <li><a href="/<%= lang %>/blog"><%= t('nav.blog') %></a></li>
+    <li><a href="/<%= lang %>/about"><%= t('nav.about') %></a></li>
+  </ul>
+  <div class="lang">
+    <a href="<%= request.originalUrl.replace('/'+lang+'/', '/uz/') %>">UZ</a>
+    <a href="<%= request.originalUrl.replace('/'+lang+'/', '/ru/') %>">RU</a>
+    <a href="<%= request.originalUrl.replace('/'+lang+'/', '/en/') %>">EN</a>
+  </div>
+  <button class="btn cta" data-open-order><%= t('cta.order') %></button>
+</nav>

@@ -1,0 +1,29 @@
+<% layout('layouts/main') %>
+<h2>Categories</h2>
+<form method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="grid-3">
+    <input name="name_uz" placeholder="Name UZ" required>
+    <input name="name_ru" placeholder="Name RU" required>
+    <input name="name_en" placeholder="Name EN" required>
+  </div>
+  <button class="btn">Add</button>
+</form>
+<hr>
+<table class="table">
+  <tr><th>Slug</th><th>UZ</th><th>RU</th><th>EN</th><th></th></tr>
+  <% categories.forEach(c=>{ %>
+    <tr>
+      <td><%= c.slug %></td>
+      <td><%= c.name.uz %></td>
+      <td><%= c.name.ru %></td>
+      <td><%= c.name.en %></td>
+      <td>
+        <form method="POST" action="/<%= lang %>/admin/categories/<%= c._id %>/delete">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

@@ -1,0 +1,20 @@
+<% layout('layouts/main') %>
+<h2>Orders</h2>
+<table class="table">
+  <tr><th>Name</th><th>Phone</th><th>Address</th><th>Product</th><th>Created</th><th></th></tr>
+  <% orders.forEach(o=>{ %>
+    <tr>
+      <td><%= o.name %></td>
+      <td><%= o.phone %></td>
+      <td><%= o.address %></td>
+      <td><%= o.product ? o.product.title[lang] : '' %></td>
+      <td><%= o.createdAt.toISOString().slice(0,19).replace('T',' ') %></td>
+      <td>
+        <form method="POST" action="/<%= lang %>/admin/orders/<%= o._id %>/delete">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

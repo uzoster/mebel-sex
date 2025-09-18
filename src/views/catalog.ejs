@@ -1,0 +1,13 @@
+<% layout('layouts/main') %>
+<h1><%= t('nav.catalog') %></h1>
+<div class="grid">
+  <% products.forEach(p => { %>
+    <a class="card" href="/<%= lang %>/catalog/<%= p.slug %>">
+      <img src="<%= p.images?.[0] || 'https://picsum.photos/seed/'+p.slug+'/600/400' %>" alt="">
+      <h3><%= p.title[lang] %></h3>
+      <p><%= (p.description?.[lang]||'').slice(0,100) %>...</p>
+      <div class="price"><%= p.price ? p.price+' so‘m' : '' %></div>
+      <button class="btn small" data-open-order data-product="<%= p._id %>"><%= t('cta.order') %></button>
+    </a>
+  <% }) %>
+</div>

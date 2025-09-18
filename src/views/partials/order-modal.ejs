@@ -1,0 +1,20 @@
+<div id="orderModal" class="modal" hidden>
+  <div class="modal__dialog">
+    <button class="modal__close" data-close aria-label="Close">×</button>
+    <h3><%= t ? t('cta.order') : 'Buyurtma berish' %></h3>
+
+    <form id="orderForm">
+      <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+      <input type="hidden" name="product" id="productId" value="">
+
+      <div class="grid-1">
+        <input name="name" placeholder="Ism" required>
+        <input name="phone" placeholder="Telefon" required>
+        <input name="address" placeholder="Manzil" required>
+      </div>
+
+      <button class="btn" type="submit"><%= t ? t('cta.send') : 'Yuborish' %></button>
+      <p id="orderResult" class="muted" style="margin-top:8px;"></p>
+    </form>
+  </div>
+</div>

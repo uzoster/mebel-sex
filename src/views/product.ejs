@@ -1,0 +1,25 @@
+<% layout('layouts/main') %>
+<article class="product">
+  <div class="gallery" data-gallery>
+    <% (product.images||[]).forEach((src, idx) => { %>
+      <img class="gallery__img<%= idx===0 ? ' is-active' : '' %>" src="<%= src %>" alt="">
+    <% }) %>
+
+    <% if ((product.images||[]).length > 1) { %>
+      <button class="gallery__nav prev" data-g-prev>‹</button>
+      <button class="gallery__nav next" data-g-next>›</button>
+      <div class="gallery__dots" data-g-dots>
+        <% (product.images||[]).forEach((_, idx) => { %>
+          <button class="dot<%= idx===0 ? ' active' : '' %>" data-g-dot="<%= idx %>"></button>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="info">
+    <h1><%= product.title[lang] %></h1>
+    <div class="meta"><strong><%= product.material %></strong> — <%= product.price ? product.price+' so‘m' : '' %></div>
+    <p><%= product.description?.[lang] %></p>
+    <button class="btn" data-open-order data-product="<%= product.id %>"><%= t('cta.order') %></button>
+  </div>
+</article>
